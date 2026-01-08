@@ -109,10 +109,8 @@ void USART1_IdleHandler(void)
     if (__HAL_UART_GET_FLAG(&huart1, UART_FLAG_IDLE) != RESET)
     {
         __HAL_UART_CLEAR_IDLEFLAG(&huart1);
-				HAL_UART_DMAStop(&huart1);
-        // Sao ch�p tr?n 32 byte sang framebus d? x? l�
+		HAL_UART_DMAStop(&huart1);
         memcpy(framebuf, ibus_buf, 32);
-        // B�o cho main loop l� c� frame m?i
         ibus_frame_ready = true;
         HAL_UART_Receive_DMA(&huart1, ibus_buf, 32);
     }
